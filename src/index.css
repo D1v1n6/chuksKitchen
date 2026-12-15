@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/*
+  Rukyscravings design system
+
+  Core colors and typography are based on the approved
+  canvas design specification.
+*/
+
+@theme {
+  /* Core palette */
+  --color-cream: #fff6e8;
+  --color-dark-brown: #2b1408;
+  --color-gold: #f2b134;
+  --color-orange: #e87722;
+  --color-nav: #3D2417;
+
+  /* Supporting colors */
+  --color-brown: #5a3a28;
+  --color-light-cream: #f3e3cc;
+  --color-white: #ffffff;
+  --color-border: #ead9c0;
+  --color-pill-border: #d8c2a0;
+
+  /* Placeholder colors */
+  --color-placeholder-jollof: #e8772e;
+  --color-placeholder-fried-rice: #d9a441;
+  --color-placeholder-rice-stew: #b3402a;
+  --color-placeholder-meat: #c98b3c;
+  --color-placeholder-backdrop: #6b5546;
+}
