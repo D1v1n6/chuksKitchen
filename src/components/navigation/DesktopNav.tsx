@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 function DesktopNav() {
   return (
     <div className="px-4 py-4 sm:px-6 lg:px-8">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between">
+      <nav className="mx-auto border-b border-border pb-4 flex max-w-7xl items-center justify-between">
         {/* Logo */}
         <NavLink to="/" className="text-2xl font-black tracking-tight">
           Chuks<span className="text-orange">Kitchen</span>
