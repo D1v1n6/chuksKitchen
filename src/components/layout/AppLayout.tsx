@@ -8,7 +8,7 @@ function AppLayout() {
     <div className="min-h-screen overflow-x-hidden bg-white text-brown">
       <DesktopNavbar />
 
-      <main className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <main className="pb-[calc(5rem+env(safe-area-inset-bottom))] pt-20 md:pb-0">
         <Outlet />
       </main>
 
