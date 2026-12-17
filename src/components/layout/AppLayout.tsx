@@ -5,7 +5,7 @@ import Footer from "./Footer";
 
 function AppLayout() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-cream text-brown">
+    <div className="min-h-screen overflow-x-hidden bg-white text-brown">
       <DesktopNavbar />
 
       <main className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">

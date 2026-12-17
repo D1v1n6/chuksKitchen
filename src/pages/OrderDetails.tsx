@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import { ChevronLeft } from "lucide-react";
 
 const OrderDetails = () => {
   const { orderId } = useParams();
@@ -58,35 +59,35 @@ const OrderDetails = () => {
   ];
 
   return (
-    <main className="min-h-screen bg-cream pt-20">
+    <main className="min-h-screen bg-white pt-16">
       {/* Custom Order Navbar */}
-      <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-cream/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-[900px] items-center justify-between px-4 md:px-6">
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-[900px] items-center px-4 md:px-6">
           <Link
             to="/orders"
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-dark-brown transition-colors hover:bg-light-cream"
+            className="flex h-11 items-center gap-1 rounded-xl px-1 text-sm font-semibold text-dark-brown transition-colors hover:bg-light-cream"
+            aria-label="Back to Orders"
           >
-            ← Back to Orders
+            <ChevronLeft size={24} strokeWidth={2.5} />
+            <span>Orders</span>
           </Link>
-
-          <p className="text-sm font-bold text-dark-brown">#{order.id}</p>
         </div>
       </nav>
 
-      <div className="mx-auto max-w-[900px] px-4 py-10 md:px-6 md:py-14">
+      <div className="mx-auto max-w-[900px] px-4 py-7 md:px-6 md:py-10">
         {/* Header */}
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-orange">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-orange">
             Order details
           </p>
 
-          <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h1 className="text-3xl font-black tracking-tight text-dark-brown md:text-4xl">
                 #{order.id}
               </h1>
 
-              <p className="mt-2 text-sm text-brown/60">
+              <p className="mt-1 text-sm text-brown/60">
                 Placed on {order.date}
               </p>
             </div>
@@ -98,7 +99,7 @@ const OrderDetails = () => {
         </div>
 
         {/* Tracking */}
-        <section className="mt-8 rounded-[2rem] border border-border bg-white p-5 sm:p-7">
+        <section className="mt-7 rounded-[2rem] border border-border bg-white p-5 sm:p-7">
           <h2 className="text-xl font-black text-dark-brown">
             Track your order
           </h2>
@@ -121,13 +122,21 @@ const OrderDetails = () => {
 
                 <div
                   className={`relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                    step.completed
-                      ? "border-dark-brown bg-dark-brown"
-                      : "border-border bg-white"
+                    step.current
+                      ? "border-orange bg-orange"
+                      : step.completed
+                        ? "border-dark-brown bg-dark-brown"
+                        : "border-border bg-white"
                   }`}
                 >
-                  {step.completed && (
-                    <span className="text-[10px] font-black text-cream">✓</span>
+                  {step.current ? (
+                    <span className="h-2 w-2 rounded-full bg-white" />
+                  ) : (
+                    step.completed && (
+                      <span className="text-[10px] font-black text-white">
+                        ✓
+                      </span>
+                    )
                   )}
                 </div>
 
