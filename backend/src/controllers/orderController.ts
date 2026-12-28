@@ -99,3 +99,37 @@ export const createOrder = async (req: Request, res: Response) => {
     return res.status(500).json({ message: "Error creating order" });
   }
 };
+
+export const getOrders = async (req: Request, res: Response) => {
+  try {
+    const userId = req.userId;
+
+    const orders = await Order.find({ user: userId });
+
+    return res.status(200).json(orders);
+  } catch (error) {
+    console.error("Error fetching orders:", error);
+    return res.status(500).json({ message: "Error fetching orders" });
+  }
+};
+
+export const getOrder = async (req: Request, res: Response) => {
+  try {
+    const userId = req.userId;
+    const { orderId } = req.params;
+
+    const order = await Order.findOne({
+      _id: orderId,
+      user: userId,
+    });
+
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    return res.status(200).json(order);
+  } catch (error) {
+    console.error("Error fetching order:", error);
+    return res.status(500).json({ message: "Error fetching order" });
+  }
+};
