@@ -1,8 +1,42 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import type { CateringPackage } from "../types/catering";
+
+const WHATSAPP_NUMBER = "2347046026768";
+
+const handlePackageInquiry = (packageName: string) => {
+  const message = `Hi Chuks Kitchen, I'm interested in the ${packageName} catering package. I'd like to know more about it.`;
+
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    message,
+  )}`;
+
+  window.open(whatsappUrl, "_blank");
+};
 
 const Catering = () => {
   const [selectedEvent, setSelectedEvent] = useState<string | null>(null);
+  const [packages, setPackages] = useState<CateringPackage[]>([]);
+
+  useEffect(() => {
+    const fetchPackages = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/catering");
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch catering packages");
+        }
+
+        const data: CateringPackage[] = await response.json();
+
+        setPackages(data);
+      } catch (error) {
+        console.error("Error fetching catering packages:", error);
+      }
+    };
+
+    fetchPackages();
+  }, []);
 
   return (
     <main>
@@ -27,7 +61,7 @@ const Catering = () => {
 
       {/* What we offer */}
       <section className="mx-auto max-w-[1400px] px-4 py-8 md:px-6 md:py-12">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="flex gap-4 overflow-x-auto overscroll-x-contain pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:pb-0">
           {[
             {
               title: "Celebration Cakes",
@@ -60,7 +94,7 @@ const Catering = () => {
           ].map((item) => (
             <article
               key={item.title}
-              className="group overflow-hidden rounded-[1.5rem] border border-border bg-white transition-transform duration-300 hover:-translate-y-1"
+              className="group w-[85%] shrink-0 overflow-hidden rounded-[1.5rem] border border-border bg-white transition-transform duration-300 hover:-translate-y-1 sm:w-auto sm:shrink"
             >
               <div className="h-48 overflow-hidden bg-light-cream">
                 <img
@@ -78,6 +112,73 @@ const Catering = () => {
                 <p className="mt-2 text-sm leading-6 text-brown/70">
                   {item.description}
                 </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Catering packages */}
+      <section className="mx-auto max-w-[1400px] px-4 py-8 md:px-6 md:py-12">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-orange">
+            Popular packages
+          </p>
+
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-dark-brown md:text-4xl">
+            Catering made simple.
+          </h2>
+
+          <p className="mt-3 text-sm leading-6 text-brown/70 md:text-base">
+            Choose from some of our popular catering packages or reach out to
+            discuss something more custom.
+          </p>
+        </div>
+
+        <div className="mt-8 flex gap-5 overflow-x-auto overscroll-x-contain pb-2 md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
+          {packages.map((pkg) => (
+            <article
+              key={pkg._id}
+              className="flex h-full w-[85%] shrink-0 flex-col overflow-hidden rounded-[1.5rem] border border-border bg-white md:w-auto md:shrink"
+            >
+              <div className="h-45 overflow-hidden bg-light-cream md:h-52">
+                {pkg.image ? (
+                  <img
+                    src={pkg.image}
+                    alt={pkg.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center text-sm text-brown/50">
+                    Image coming soon
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-1 flex-col p-5 md:p-6">
+                <h3 className="text-xl font-black text-dark-brown">
+                  {pkg.name}
+                </h3>
+
+                <p className="mt-2 min-h-[48px] text-sm leading-6 text-brown/70">
+                  {pkg.description}
+                </p>
+
+                <p className="mt-4 text-sm font-semibold text-brown">
+                  Serves: {pkg.serves}
+                </p>
+
+                <p className="mt-2 text-lg font-black text-dark-brown mb-4">
+                  From ₦{pkg.startingPrice.toLocaleString()}
+                </p>
+
+                <button
+                  type="button"
+                  className="mt-auto w-full rounded-full bg-dark-brown px-4 py-2.5 text-sm font-semibold text-cream md:px-5 md:py-3"
+                  onClick={() => handlePackageInquiry(pkg.name)}
+                >
+                  Ask About This Package
+                </button>
               </div>
             </article>
           ))}
