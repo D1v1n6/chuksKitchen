@@ -5,12 +5,11 @@ export type ProductVariant = {
 };
 
 export type Product = {
-  id: string;
+  _id: string;
   name: string;
   description: string;
   category: string;
-  image: string;
+  image?: string;
   variants: ProductVariant[];
-  featured?: boolean;
   available: boolean;
 };

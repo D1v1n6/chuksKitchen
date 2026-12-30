@@ -2,7 +2,7 @@ import type { Product } from "../types/product";
 
 export const products: Product[] = [
   {
-    id: "red-velvet-cake",
+    _id: "red-velvet-cake",
     name: "Red Velvet Cake",
     description:
       "Soft red velvet sponge layered with smooth cream cheese frosting.",
@@ -13,12 +13,11 @@ export const products: Product[] = [
       { id: "red-velvet-8", name: "8 inch", price: 35000 },
       { id: "red-velvet-10", name: "10 inch", price: 50000 },
     ],
-    featured: true,
     available: true,
   },
 
   {
-    id: "chocolate-cake",
+    _id: "chocolate-cake",
     name: "Chocolate Cake",
     description:
       "Rich chocolate sponge finished with smooth chocolate frosting.",
@@ -29,12 +28,11 @@ export const products: Product[] = [
       { id: "chocolate-8", name: "8 inch", price: 34000 },
       { id: "chocolate-10", name: "10 inch", price: 48000 },
     ],
-    featured: true,
     available: true,
   },
 
   {
-    id: "glazed-doughnut",
+    _id: "glazed-doughnut",
     name: "Glazed Doughnut",
     description: "Soft, fluffy doughnut finished with a sweet glazed coating.",
     category: "Doughnuts",
@@ -44,12 +42,11 @@ export const products: Product[] = [
       { id: "glazed-6", name: "Box of 6", price: 5500 },
       { id: "glazed-12", name: "Box of 12", price: 10000 },
     ],
-    featured: true,
     available: true,
   },
 
   {
-    id: "chocolate-doughnut",
+    _id: "chocolate-doughnut",
     name: "Chocolate Doughnut",
     description:
       "Soft doughnut coated with chocolate glaze and finished with sprinkles.",
@@ -64,7 +61,7 @@ export const products: Product[] = [
   },
 
   {
-    id: "vanilla-cupcake",
+    _id: "vanilla-cupcake",
     name: "Vanilla Cupcake",
     description: "Soft vanilla cupcake with a light, sweet frosting.",
     category: "Cupcakes",
@@ -74,12 +71,11 @@ export const products: Product[] = [
       { id: "box-6", name: "Box of 6", price: 8000 },
       { id: "box-12", name: "Box of 12", price: 15000 },
     ],
-    featured: true,
     available: true,
   },
 
   {
-    id: "meat-pie",
+    _id: "meat-pie",
     name: "Meat Pie",
     description:
       "Golden, flaky pastry filled with seasoned minced meat and vegetables.",
@@ -94,7 +90,7 @@ export const products: Product[] = [
   },
 
   {
-    id: "sausage-roll",
+    _id: "sausage-roll",
     name: "Sausage Roll",
     description:
       "Buttery pastry wrapped around a well-seasoned sausage filling.",
@@ -109,7 +105,7 @@ export const products: Product[] = [
   },
 
   {
-    id: "chocolate-chip-cookies",
+    _id: "chocolate-chip-cookies",
     name: "Chocolate Chip Cookies",
     description:
       "Soft-baked cookies packed with chocolate chips and a buttery flavour.",

@@ -15,7 +15,7 @@ type SpecialOfferCardProps = {
 
 function SpecialOfferCard({ special }: SpecialOfferCardProps) {
   const product = products.find(
-    (product) => product.id === special.productId,
+    (product) => product._id === special.productId,
   );
 
   if (!product) {
